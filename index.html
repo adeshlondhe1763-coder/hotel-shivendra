@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Shivendra — 3 Star Experience | Tembhurni, Maharashtra</title>
+    <meta
+      name="description"
+      content="Hotel Shivendra — Premium 3 star hotel in Tembhurni, Maharashtra with restaurant, bar, and 16 luxurious rooms."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ─── MOBILE NAV ─── -->
+    <div class="mobile-nav" id="mobile-nav">
+      <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close">
+        ✕
+      </button>
+      <a href="#home" data-scroll>Home</a>
+      <a href="#rooms" data-scroll>Rooms</a>
+      <button
+        class="mobile-nav-link"
+        onclick="
+          openPage('restaurant');
+          closeMobileNav();
+        "
+      >
+        Restaurant
+      </button>
+      <button
+        class="mobile-nav-link"
+        onclick="
+          openPage('bar');
+          closeMobileNav();
+        "
+      >
+        Bar
+      </button>
+      <a href="#contact" data-scroll>Contact</a>
+      <button class="btn btn-whatsapp" onclick="openModal()">
+        📱 Book on WhatsApp
+      </button>
+    </div>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav id="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="nav-logo" data-scroll
+          >Hotel <span> Shivendra</span></a
+        >
+        <ul class="nav-links">
+          <li>
+            <a href="#home" data-scroll data-en="Home" data-hi="होम">Home</a>
+          </li>
+          <li>
+            <a href="#rooms" data-scroll data-en="Rooms" data-hi="कमरे"
+              >Rooms</a
+            >
+          </li>
+          <li>
+            <a
+              href="#restaurant"
+              onclick="
+                openPage('restaurant');
+                return false;
+              "
+              data-en="Restaurant"
+              data-hi="रेस्टोरेंट"
+              >Restaurant</a
+            >
+          </li>
+          <li>
+            <a
+              href="#bar"
+              onclick="
+                openPage('bar');
+                return false;
+              "
+              data-en="Bar"
+              data-hi="बार"
+              >Bar</a
+            >
+          </li>
+          <li>
+            <a href="#contact" data-scroll data-en="Contact" data-hi="संपर्क"
+              >Contact</a
+            >
+          </li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="lang-toggle"
+            id="lang-toggle"
+            aria-label="Toggle language"
+          >
+            हिंदी
+          </button>
+          <a
+            href="https://wa.me/919049889577"
+            class="nav-wa btn"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            WhatsApp
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ─── ROOM DETAIL OVERLAY ─── -->
+    <div id="room-detail-overlay" role="dialog" aria-modal="true">
+      <div class="room-detail-hero">
+        <img id="rd-hero-img" src="" alt="" />
+        <div class="room-detail-hero-overlay"></div>
+        <button class="room-detail-back" onclick="closeRoomDetail()">
+          ← <span data-en="Back" data-hi="वापस">Back</span>
+        </button>
+      </div>
+      <div class="container room-detail-body">
+        <p class="section-label" style="color: var(--green)">Hotel Shivendra</p>
+        <h1 class="room-detail-title" id="rd-name"></h1>
+
+        <div class="detail-checkin-info">
+          <div class="checkin-item">
+            <span class="checkin-label" data-en="Check In" data-hi="चेक इन"
+              >Check In</span
+            >
+            <span
+              class="checkin-val"
+              data-en="Flexible, any time"
+              data-hi="कोई भी समय"
+              >Flexible, any time</span
+            >
+          </div>
+          <div class="checkin-item">
+            <span class="checkin-label" data-en="Check Out" data-hi="चेक आउट"
+              >Check Out</span
+            >
+            <span class="checkin-val" data-en="11:00 AM" data-hi="सुबह 11 बजे"
+              >11:00 AM</span
+            >
+          </div>
+          <div class="checkin-item">
+            <span class="checkin-label" data-en="Total Rooms" data-hi="कुल कमरे"
+              >Total Rooms</span
+            >
+            <span class="checkin-val">16</span>
+          </div>
+        </div>
+        <p
+          class="facilities-title"
+          data-en="Room Facilities"
+          data-hi="कमरे की सुविधाएं"
+        >
+          Room Facilities
+        </p>
+        <div class="facilities-list" id="rd-facilities"></div>
+        <p
+          class="facilities-title"
+          data-en="Gallery"
+          data-hi="गैलरी"
+          style="margin-bottom: 12px"
+        >
+          Gallery
+        </p>
+        <div class="room-gallery" id="rd-gallery"></div>
+        <button
+          class="btn btn-whatsapp"
+          id="rd-book-btn"
+          style="
+            width: 100%;
+            justify-content: center;
+            padding: 16px;
+            font-size: 1rem;
+            border-radius: 12px;
+            gap: 10px;
+          "
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            />
+          </svg>
+          <span data-en="Book on WhatsApp" data-hi="व्हाट्सएप पर बुक करें"
+            >Book on WhatsApp</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <!-- ─── RESTAURANT PAGE ─── -->
+    <div
+      id="restaurant-page"
+      class="page-overlay"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="page-topbar">
+        <button class="page-back-btn" onclick="closePage('restaurant')">
+          ← <span data-en="Back" data-hi="वापस">Back</span>
+        </button>
+        <span
+          class="page-topbar-title"
+          data-en="Our Restaurant"
+          data-hi="हमारा रेस्टोरेंट"
+          >Our Restaurant</span
+        >
+        <button
+          class="btn btn-green"
+          style="padding: 8px 18px; font-size: 0.8rem; border-radius: 50px"
+          onclick="openModal()"
+        >
+          Book Now
+        </button>
+      </div>
+      <div class="page-hero">
+        <img src="images/restaurant_hero.png" alt="Restaurant" />
+        <div class="page-hero-overlay"></div>
+        <div class="page-hero-content">
+          <p class="section-label" style="color: rgba(255, 255, 255, 0.75)">
+            Hotel Shivendra
+          </p>
+          <h1 data-en="Our Restaurant" data-hi="हमारा रेस्टोरेंट">
+            Our Restaurant
+          </h1>
+          <p>AC Family Hall · Authentic Indian Cuisine · Tembhurni</p>
+        </div>
+      </div>
+      <div class="container page-body">
+        <p
+          class="page-about"
+          data-en="Enjoy authentic Indian cuisine in our air-conditioned family restaurant. We offer a dedicated family-separated AC hall with comfortable seating — perfect for families, couples, and all occasions."
+          data-hi="हमारे AC रेस्टोरेंट में परिवार के साथ खाने का आनंद लें। अलग फैमिली हॉल उपलब्ध है।"
+        >
+          Enjoy authentic Indian cuisine in our air-conditioned family
+          restaurant. We offer a dedicated family-separated AC hall with
+          comfortable seating — perfect for families, couples, and all
+          occasions.
+        </p>
+
+        <p
+          class="page-section-title"
+          data-en="Photo Gallery"
+          data-hi="फोटो गैलरी"
+        >
+          Photo Gallery
+        </p>
+        <div class="photo-gallery" style="margin-bottom: 36px">
+          <div class="photo-gallery-item">
+            <img
+              src="newimages\restrobar3.jpeg"
+              alt="Restaurant"
+              loading="lazy"
+            />
+          </div>
+          <div class="photo-gallery-item">
+            <img src="images\menuclosup.jpeg" alt="Dining" loading="lazy" />
+          </div>
+          <div class="photo-gallery-item">
+            <img
+              src="newimages\restro1.jpeg"
+              alt="Interior"
+              loading="lazy"
+            />
+          </div>
+          <div class="photo-gallery-item">
+            <img src="newimages\restrobar1.jpeg" alt="Ambiance" loading="lazy" />
+          </div>
+        </div>
+
+        <div id="page-menu-section" style="margin-top: 8px"></div>
+      </div>
+    </div>
+
+    <!-- ─── BAR PAGE ─── -->
+    <div
+      id="bar-page"
+      class="page-overlay"
+      style="background: var(--dark)"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="page-topbar dark">
+        <button class="page-back-btn dark" onclick="closePage('bar')">
+          ← <span data-en="Back" data-hi="वापस">Back</span>
+        </button>
+        <span
+          class="page-topbar-title dark"
+          data-en="Bar &amp; Lounge"
+          data-hi="बार और लाउंज"
+          >Bar &amp; Lounge</span
+        >
+        <button
+          class="btn"
+          style="
+            padding: 8px 18px;
+            font-size: 0.8rem;
+            border-radius: 50px;
+            background: var(--gold);
+            color: #000;
+            font-weight: 700;
+          "
+          onclick="openModal()"
+        >
+          Book Now
+        </button>
+      </div>
+      <div class="page-hero">
+        <img src="newimages\barmain (2).jpeg" alt="Bar" />
+        <div class="page-hero-overlay"></div>
+        <div class="page-hero-content">
+          <p class="section-label" style="color: var(--gold)">
+            Hotel Shivendra
+          </p>
+          <h1 data-en="Bar &amp; Lounge" data-hi="बार और लाउंज">
+            Bar &amp; Lounge
+          </h1>
+          <p>AC Lounge · Premium Drinks · Separate Entry · Tembhurni</p>
+        </div>
+      </div>
+      <div class="container page-body">
+        <p
+          class="bar-about"
+          data-en="Unwind at our premium AC bar and lounge. We offer a curated selection of spirits, cocktails, and refreshing beverages. The bar has a separate dedicated entry and parking — ensuring a premium, private experience for every guest."
+          data-hi="हमारे प्रीमियम AC बार में बैठें और अपनी पसंद का ड्रिंक एन्जॉय करें। अलग प्रवेश द्वार और पार्किंग उपलब्ध है।"
+        >
+          Unwind at our premium AC bar and lounge. We offer a curated selection
+          of spirits, cocktails, and refreshing beverages. The bar has a
+          separate dedicated entry and parking — ensuring a premium, private
+          experience for every guest.
+        </p>
+
+        <p
+          class="page-section-title"
+          style="color: var(--white)"
+          data-en="Photo Gallery"
+          data-hi="फोटो गैलरी"
+        >
+          Photo Gallery
+        </p>
+        <div class="bar-photo-gallery" style="margin-bottom: 36px">
+          <div class="photo-gallery-item">
+            <img src="newimages\barmain (2).jpeg" alt="Bar" loading="lazy" />
+          </div>
+          <div class="photo-gallery-item">
+            <img
+              src="newimages\restrobar2.jpeg"
+              alt="Bar Interior"
+              loading="lazy"
+            />
+          </div>
+          <div class="photo-gallery-item">
+            <img
+              src="newimages\bar2.jpeg"
+              alt="Bar Lounge"
+              loading="lazy"
+            />
+          </div>
+          <div class="photo-gallery-item">
+            <img src="newimages\bar3.jpeg" alt="Bar Drinks" loading="lazy" />
+          </div>
+        </div>
+
+        <p
+          class="page-section-title"
+          style="color: var(--white); margin-top: 8px"
+          data-en="Bar Features"
+          data-hi="बार की विशेषताएं"
+        >
+          Bar Features
+        </p>
+        <div class="bar-features">
+          <div class="bar-feat">
+            <span class="bar-feat-icon">❄️</span>
+            <div>
+              <strong>AC Lounge</strong><br /><small style="opacity: 0.7"
+                >Fully air-conditioned</small
+              >
+            </div>
+          </div>
+          <div class="bar-feat">
+            <span class="bar-feat-icon">🥃</span>
+            <div>
+              <strong>Premium Drinks</strong><br /><small style="opacity: 0.7"
+                >Curated spirits & cocktails</small
+              >
+            </div>
+          </div>
+          <div class="bar-feat">
+            <span class="bar-feat-icon">🚪</span>
+            <div>
+              <strong>Separate Entry</strong><br /><small style="opacity: 0.7"
+                >Private dedicated access</small
+              >
+            </div>
+          </div>
+          <div class="bar-feat">
+            <span class="bar-feat-icon">🅿️</span>
+            <div>
+              <strong>Separate Parking</strong><br /><small style="opacity: 0.7"
+                >Dedicated parking area</small
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="hero-slides" id="hero-slides">
+          <div class="hero-slide active">
+            <img src="images/Outside.jpg" alt="Hotel Shivendra" />
+          </div>
+          <div class="hero-slide">
+            <img src="images/receptionmain.jpg" alt="Reception" />
+          </div>
+          <div class="hero-slide">
+            <img src="images/SuiteRoom1.jpg" alt="Suite Room" />
+          </div>
+          <div class="hero-slide">
+            <img src="images/receptioncall.jpg" alt="Reception Call" />
+          </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">★★★ Premium 3 Star Experience</div>
+          <h1 class="hero-title">
+            Welcome to<br /><span>Hotel Shivendra</span>
+          </h1>
+          <p class="hero-sub">
+            3 Star Experience • Restaurant • Bar • Tembhurni
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-whatsapp" onclick="openModal()">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              <span
+                data-en="Book Now on WhatsApp"
+                data-hi="अभी व्हाट्सएप पर बुक करें"
+                >Book Now on WhatsApp</span
+              >
+            </button>
+            <a
+              href="tel:+919049889577"
+              class="btn btn-outline btn-whatsapp"
+              style="color: white; border-color: rgba(255, 255, 255, 0.5)"
+            >
+              <span data-en="Contact Us" data-hi="संपर्क करें">Contact Us</span>
+            </a>
+            <a
+              href="#rooms"
+              class="btn btn-outline"
+              style="color: white; border-color: rgba(255, 255, 255, 0.5)"
+              data-scroll
+            >
+              <span data-en="View Rooms" data-hi="कमरे देखें">View Rooms</span>
+            </a>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <div class="scroll-mouse"></div>
+          <span>Scroll</span>
+        </div>
+        <div class="hero-dots" id="hero-dots">
+          <div class="hero-dot active" onclick="goToSlide(0)"></div>
+          <div class="hero-dot" onclick="goToSlide(1)"></div>
+          <div class="hero-dot" onclick="goToSlide(2)"></div>
+          <div class="hero-dot" onclick="goToSlide(3)"></div>
+        </div>
+      </section>
+
+      <!-- HIGHLIGHTS -->
+      <div class="highlights">
+        <div class="highlights-inner">
+          <div class="highlight-box">
+            <div class="highlight-num counter" data-target="16">0</div>
+            <div
+              class="highlight-label"
+              data-en="Premium Rooms"
+              data-hi="प्रीमियम कमरे"
+            >
+              Premium Rooms
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-num">AC</div>
+            <div
+              class="highlight-label"
+              data-en="Restaurant"
+              data-hi="रेस्टोरेंट"
+            >
+              Restaurant
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-num">Bar</div>
+            <div
+              class="highlight-label"
+              data-en="Separate Lounge"
+              data-hi="अलग लाउंज"
+            >
+              Separate Lounge
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-num">Free</div>
+            <div class="highlight-label" data-en="Parking" data-hi="पार्किंग">
+              Parking
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOMS (unchanged) -->
+      <section id="rooms" class="rooms-section">
+        <div class="container">
+          <div class="rooms-header fade-up">
+            <p class="section-label">Accommodation</p>
+            <h2
+              class="section-title"
+              data-en="Our <span>Rooms</span>"
+              data-hi="हमारे <span>कमरे</span>"
+            >
+              Our <span>Rooms</span>
+            </h2>
+            <p
+              class="section-sub"
+              data-en="16 thoughtfully designed rooms for every need and budget."
+              data-hi="हर जरूरत के लिए 16 कमरे।"
+            >
+              16 thoughtfully designed rooms for every need and budget.
+            </p>
+          </div>
+          <div class="rooms-grid" id="rooms-grid"></div>
+        </div>
+      </section>
+
+      <!-- RESTAURANT TEASER -->
+      <section id="restaurant" class="restaurant-section">
+        <div class="container">
+          <div class="fade-up">
+            <p class="section-label">Dining</p>
+            <h2
+              class="section-title"
+              data-en="Our <span>Restaurant</span>"
+              data-hi="हमारा <span>रेस्टोरेंट</span>"
+            >
+              Our <span>Restaurant</span>
+            </h2>
+            <p
+              class="section-sub"
+              data-en="AC family restaurant serving authentic Indian veg &amp; non-veg cuisine."
+              data-hi="परिवार के साथ खाने का आनंद लें।"
+            >
+              AC family restaurant serving authentic Indian veg &amp; non-veg
+              cuisine.
+            </p>
+          </div>
+          <div class="teaser-images fade-up">
+            <div class="teaser-img">
+              <img
+                src="images\menuclosup.jpeg"
+                alt="Restaurant"
+                loading="lazy"
+              />
+            </div>
+            <div class="teaser-img">
+              <img
+                src="newimages\restrobar3.jpeg"
+                alt="Restaurant Dining"
+                loading="lazy"
+              />
+            </div>
+            <div class="teaser-img">
+              <img
+                src="newimages\restro1.jpeg"
+                alt="Restaurant Interior"
+                loading="lazy"
+              />
+            </div>
+            <div class="teaser-img">
+              <img
+                src="newimages\restrobar1.jpeg"
+                alt="Ambiance"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div class="fade-up">
+            <p
+              class="teaser-desc"
+              data-en="From creamy Paneer Butter Masala to sizzling Mutton Curry — our kitchen serves over 20 authentic dishes made fresh daily in our air-conditioned family dining hall."
+              data-hi="हमारे रेस्टोरेंट में 20 से अधिक प्रामाणिक व्यंजन उपलब्ध हैं।"
+            >
+              From creamy Paneer Butter Masala to sizzling Mutton Curry — our
+              kitchen serves over 20 authentic dishes made fresh daily in our
+              air-conditioned family dining hall.
+            </p>
+            <div class="teaser-menu-peek">
+              <span class="menu-peek-item">🟢 Paneer Butter Masala</span>
+              <span class="menu-peek-item">🟢 Veg Biryani</span>
+              <span class="menu-peek-item">🔴 Mutton Curry</span>
+              <span class="menu-peek-item">🔴 Chicken Biryani</span>
+              <span class="menu-peek-more">+ 16 more dishes →</span>
+            </div>
+            <button
+              class="btn btn-green"
+              onclick="openPage('restaurant')"
+              data-en="View Full Menu &amp; Gallery →"
+              data-hi="पूरा मेनू देखें →"
+            >
+              View Full Menu &amp; Gallery →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAR TEASER -->
+      <section id="bar" class="bar-section">
+        <div class="container">
+          <div class="fade-up">
+            <p class="section-label" style="color: var(--gold)">
+              Beverages &amp; Lounge
+            </p>
+            <h2
+              class="section-title"
+              style="color: var(--white)"
+              data-en="Bar &amp; <span style='color:var(--gold)'>Lounge</span>"
+              data-hi="बार &amp; <span style='color:var(--gold)'>लाउंज</span>"
+            >
+              Bar &amp; <span style="color: var(--gold)">Lounge</span>
+            </h2>
+            <p
+              class="section-sub"
+              style="color: rgba(255, 255, 255, 0.7)"
+              data-en="Premium AC bar with curated spirits, cocktails &amp; separate entry."
+              data-hi="प्रीमियम AC बार।"
+            >
+              Premium AC bar with curated spirits, cocktails &amp; separate
+              entry.
+            </p>
+          </div>
+          <div class="teaser-images fade-up">
+            <div class="teaser-img">
+              <img src="newimages\barmain (2).jpeg" alt="Bar" loading="lazy" />
+            </div>
+            <div class="teaser-img">
+              <img
+                src="images\whiskybottle.jpeg"
+                alt="Bar Interior"
+                loading="lazy"
+              />
+            </div>
+            <div class="teaser-img">
+              <img
+                src="images/barastheticright.jpg"
+                alt="Bar Lounge"
+                loading="lazy"
+              />
+            </div>
+            <div class="teaser-img">
+              <img
+                src="newimages\bar5.jpeg"
+                alt="Bar Drinks"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div class="bar-features-mini fade-up">
+            <span>❄️ AC Lounge</span>
+            <span>🥃 Premium Drinks</span>
+            <span>🚪 Separate Entry</span>
+            <span>🅿️ Separate Parking</span>
+          </div>
+          <div class="fade-up">
+            <button
+              class="btn"
+              style="background: var(--gold); color: #000; font-weight: 700"
+              onclick="openPage('bar')"
+              data-en="View Bar &amp; Lounge →"
+              data-hi="बार देखें →"
+            >
+              View Bar &amp; Lounge →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AMENITIES -->
+      <section class="amenities-section">
+        <div class="container">
+          <div class="fade-up" style="text-align: center">
+            <p class="section-label">Facilities</p>
+            <h2
+              class="section-title"
+              data-en="Hotel <span>Amenities</span>"
+              data-hi="होटल <span>सुविधाएं</span>"
+            >
+              Hotel <span>Amenities</span>
+            </h2>
+          </div>
+          <div class="amenities-grid">
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">🅿️</div>
+              <div
+                class="amenity-name"
+                data-en="Free Parking"
+                data-hi="मुफ्त पार्किंग"
+              >
+                Free Parking
+              </div>
+            </div>
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">📶</div>
+              <div class="amenity-name" data-en="5G WiFi" data-hi="5G वाईफाई">
+                5G WiFi
+              </div>
+            </div>
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">🍽️</div>
+              <div
+                class="amenity-name"
+                data-en="Restaurant"
+                data-hi="रेस्टोरेंट"
+              >
+                Restaurant
+              </div>
+            </div>
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">🍺</div>
+              <div
+                class="amenity-name"
+                data-en="Bar & Lounge"
+                data-hi="बार और लाउंज"
+              >
+                Bar & Lounge
+              </div>
+            </div>
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">🔒</div>
+              <div
+                class="amenity-name"
+                data-en="CCTV Security"
+                data-hi="सीसीटीवी सुरक्षा"
+              >
+                CCTV Security
+              </div>
+            </div>
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">💧</div>
+              <div
+                class="amenity-name"
+                data-en="Filtered Water"
+                data-hi="फिल्टर्ड पानी"
+              >
+                Filtered Water
+              </div>
+            </div>
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">🛎️</div>
+              <div
+                class="amenity-name"
+                data-en="Room Service"
+                data-hi="रूम सर्विस"
+              >
+                Room Service
+              </div>
+            </div>
+            <div class="amenity-box fade-up">
+              <div class="amenity-icon">♨️</div>
+              <div class="amenity-name" data-en="Hot Water" data-hi="गर्म पानी">
+                Hot Water
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="testimonials-section">
+        <div class="container">
+          <div class="fade-up" style="text-align: center">
+            <p class="section-label">Guest Reviews</p>
+            <h2
+              class="section-title"
+              data-en="What Our <span>Guests Say</span>"
+              data-hi="हमारे <span>मेहमान</span> क्या कहते हैं"
+            >
+              What Our <span>Guests Say</span>
+            </h2>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card fade-up">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Great stay! Clean room, friendly staff, perfect location. Most
+                important felt very safe and secure throughout my stay. Would
+                definitely come back."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">N</div>
+                <div>
+                  <div class="testimonial-name">NIKITA DAMAME</div>
+                  <div class="testimonial-location">Local Guide</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card fade-up">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Clean and new rooms, excellent ambiance, good services and nice
+                food…thanks"
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">S</div>
+                <div>
+                  <div class="testimonial-name">Shekhar Gaikwad</div>
+                  <div class="testimonial-location">Guest</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card fade-up">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Ultra-luxury, premium experience and awesome food quality."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">S</div>
+                <div>
+                  <div class="testimonial-name">Sudam Patil</div>
+                  <div class="testimonial-location">Local Guide</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <div class="fade-up">
+            <p class="section-label">Get In Touch</p>
+            <h2
+              class="section-title"
+              data-en="Contact <span>Us</span>"
+              data-hi="<span>संपर्क</span> करें"
+            >
+              Contact <span>Us</span>
+            </h2>
+            <p
+              class="section-sub"
+              data-en="We'd love to host you. Reach out to us on WhatsApp for bookings and enquiries."
+              data-hi="बुकिंग के लिए व्हाट्सएप पर संपर्क करें।"
+            >
+              We'd love to host you. Reach out to us on WhatsApp for bookings
+              and enquiries.
+            </p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-map fade-up">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3793.2673143606544!2d75.19090847422385!3d18.059175682947124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc46561e63f291b%3A0xa13e9dfda0cc732c!2sHotel%20shivendra%20%26%20lodge!5e0!3m2!1sen!2sin!4v1781893539896!5m2!1sen!2sin"
+                title="Hotel Shivendra Location"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                height="600"
+                width="100%"
+              ></iframe>
+            </div>
+            <div class="contact-info fade-up">
+              <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>
+                  <div
+                    class="contact-item-label"
+                    data-en="Location"
+                    data-hi="स्थान"
+                  >
+                    Location
+                  </div>
+                  <div class="contact-item-val">
+                    Hotel Shivendra, Tembhurni, Maharashtra
+                  </div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div>
+                  <div
+                    class="contact-item-label"
+                    data-en="WhatsApp & Phone"
+                    data-hi="व्हाट्सएप"
+                  >
+                    WhatsApp & Phone
+                  </div>
+                  <div class="contact-item-val">+91 90498 89577</div>
+                  <div class="contact-item-val">+91 90498 82020</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">🕐</div>
+                <div>
+                  <div
+                    class="contact-item-label"
+                    data-en="Check In / Check Out"
+                    data-hi="चेक इन / चेक आउट"
+                  >
+                    Check In / Check Out
+                  </div>
+                  <div
+                    class="contact-item-val"
+                    data-en="Flexible Check In · 11 AM Check Out"
+                    data-hi="कोई भी समय चेक इन · सुबह 11 बजे चेक आउट"
+                  >
+                    Flexible Check In · 11 AM Check Out
+                  </div>
+                </div>
+              </div>
+              <a
+                href="https://wa.me/919049889577"
+                class="contact-wa-btn"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                <span data-en="Chat on WhatsApp" data-hi="व्हाट्सएप पर चैट करें"
+                  >Chat on WhatsApp</span
+                >
+              </a>
+              <button
+                class="btn btn-green"
+                style="
+                  width: 100%;
+                  justify-content: center;
+                  padding: 16px;
+                  font-size: 0.95rem;
+                "
+                onclick="openModal()"
+              >
+                <span data-en="Book Your Stay" data-hi="अभी बुक करें"
+                  >Book Your Stay</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © 2025 <strong>Hotel Shivendra</strong> · Tembhurni, Maharashtra · +91
+        90498 89577
+      </p>
+      <p style="margin-top: 6px">
+        Check In: Flexible &nbsp;|&nbsp; Check Out: 11:00 AM
+      </p>
+    </footer>
+
+    <!-- ENQUIRY MODAL -->
+    <div
+      class="modal-overlay"
+      id="modal-overlay"
+      onclick="handleModalOverlayClick(event)"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <div>
+            <div
+              class="modal-title"
+              data-en="Book Your Stay"
+              data-hi="अपना प्रवास बुक करें"
+            >
+              Book Your Stay
+            </div>
+            <div class="modal-sub">Hotel Shivendra, Tembhurni</div>
+          </div>
+          <button class="modal-close" onclick="closeModal()" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Full Name *" data-hi="पूरा नाम *"
+            >Full Name *</label
+          >
+          <input
+            type="text"
+            id="f-name"
+            class="form-control"
+            placeholder="Your full name"
+          />
+        </div>
+        <div class="form-group">
+          <label
+            class="form-label"
+            data-en="Phone Number *"
+            data-hi="फोन नंबर *"
+            >Phone Number *</label
+          >
+          <input
+            type="tel"
+            id="f-phone"
+            class="form-control"
+            placeholder="+91 XXXXX XXXXX"
+          />
+        </div>
+        <div class="form-group">
+          <label
+            class="form-label"
+            data-en="Room Type *"
+            data-hi="कमरे का प्रकार *"
+            >Room Type *</label
+          >
+          <select id="f-room" class="form-control">
+            <option value="">Select a room type</option>
+            <option value="Suite Room">Suite Room</option>
+            <option value="3 Bed Room">3 Bed Room</option>
+            <option value="Regular AC Room">Regular AC Room</option>
+            <option value="Non AC Room">Non AC Room</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label
+            class="form-label"
+            data-en="Check In Date *"
+            data-hi="चेक इन तारीख *"
+            >Check In Date *</label
+          >
+          <input type="date" id="f-checkin" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label
+            class="form-label"
+            data-en="Check Out Date *"
+            data-hi="चेक आउट तारीख *"
+            >Check Out Date *</label
+          >
+          <input type="date" id="f-checkout" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label
+            class="form-label"
+            data-en="Special Requests (optional)"
+            data-hi="विशेष अनुरोध (वैकल्पिक)"
+            >Special Requests (optional)</label
+          >
+          <textarea
+            id="f-notes"
+            class="form-control"
+            placeholder="Any special requirements..."
+          ></textarea>
+        </div>
+        <button class="modal-submit" onclick="submitBooking()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            />
+          </svg>
+          <span data-en="Book on WhatsApp" data-hi="व्हाट्सएप पर बुक करें"
+            >Book on WhatsApp</span
+          >
+        </button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
